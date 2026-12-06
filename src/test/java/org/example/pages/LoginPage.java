@@ -1,9 +1,13 @@
 
 package org.example.pages;
 
+import org.openqa.selenium.By;
+
 public class LoginPage {
 
-    // This class will contain the login page
-    // locators and actions.
+    // Login page locators
+    private final By usernameField = By.id("user-name");
+    private final By passwordField = By.id("password");
+    private final By loginButton = By.id("login-button");
 
 }
