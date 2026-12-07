@@ -21,6 +21,9 @@ public class ProductsPage {
     private final By addBackpackButton =
             By.id("add-to-cart-sauce-labs-backpack");
 
+    private final By removeBackpackButton =
+            By.id("remove-sauce-labs-backpack");
+
     private final By shoppingCart =
             By.className("shopping_cart_link");
 
@@ -52,9 +55,28 @@ public class ProductsPage {
         driver.findElement(addBackpackButton).click();
     }
 
+    // Remove backpack from cart
+    public void removeBackpackFromCart() {
+        driver.findElement(removeBackpackButton).click();
+    }
+
     // Open shopping cart
     public void openShoppingCart() {
         driver.findElement(shoppingCart).click();
+    }
+    // Check if a product is displayed
+    public boolean isProductDisplayed(String productName) {
+
+        List<WebElement> products =
+                driver.findElements(productNames);
+
+        for (WebElement product : products) {
+            if (product.getText().equals(productName)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Select a product by its name
@@ -64,27 +86,12 @@ public class ProductsPage {
                 driver.findElements(productNames);
 
         for (WebElement product : products) {
-
             if (product.getText().equals(productName)) {
                 product.click();
-                break;
-            }
-        }
-    }
-
-    // Check whether a product exists
-    public boolean isProductDisplayed(String productName) {
-
-        List<WebElement> products =
-                driver.findElements(productNames);
-
-        for (WebElement product : products) {
-
-            if (product.getText().equals(productName)) {
-                return true;
+                return;
             }
         }
 
-        return false;
+        throw new RuntimeException("Product not found: " + productName);
     }
 }
