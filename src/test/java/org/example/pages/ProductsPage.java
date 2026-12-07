@@ -56,4 +56,35 @@ public class ProductsPage {
     public void openShoppingCart() {
         driver.findElement(shoppingCart).click();
     }
+
+    // Select a product by its name
+    public void selectProduct(String productName) {
+
+        List<WebElement> products =
+                driver.findElements(productNames);
+
+        for (WebElement product : products) {
+
+            if (product.getText().equals(productName)) {
+                product.click();
+                break;
+            }
+        }
+    }
+
+    // Check whether a product exists
+    public boolean isProductDisplayed(String productName) {
+
+        List<WebElement> products =
+                driver.findElements(productNames);
+
+        for (WebElement product : products) {
+
+            if (product.getText().equals(productName)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
