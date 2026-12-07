@@ -27,15 +27,21 @@ public class ProductsPage {
     private final By shoppingCart =
             By.className("shopping_cart_link");
 
+    private final By cartBadge =
+            By.className("shopping_cart_badge");
+
+
     // Constructor
     public ProductsPage(WebDriver driver) {
         this.driver = driver;
     }
 
+
     // Get products page title
     public String getProductsTitle() {
         return driver.findElement(productsTitle).getText();
     }
+
 
     // Get number of products displayed
     public int getProductCount() {
@@ -45,25 +51,13 @@ public class ProductsPage {
         return products.size();
     }
 
+
     // Get product names
     public List<WebElement> getProducts() {
         return driver.findElements(productNames);
     }
 
-    // Add backpack to cart
-    public void addBackpackToCart() {
-        driver.findElement(addBackpackButton).click();
-    }
 
-    // Remove backpack from cart
-    public void removeBackpackFromCart() {
-        driver.findElement(removeBackpackButton).click();
-    }
-
-    // Open shopping cart
-    public void openShoppingCart() {
-        driver.findElement(shoppingCart).click();
-    }
     // Check if a product is displayed
     public boolean isProductDisplayed(String productName) {
 
@@ -71,6 +65,7 @@ public class ProductsPage {
                 driver.findElements(productNames);
 
         for (WebElement product : products) {
+
             if (product.getText().equals(productName)) {
                 return true;
             }
@@ -79,6 +74,7 @@ public class ProductsPage {
         return false;
     }
 
+
     // Select a product by its name
     public void selectProduct(String productName) {
 
@@ -86,12 +82,40 @@ public class ProductsPage {
                 driver.findElements(productNames);
 
         for (WebElement product : products) {
+
             if (product.getText().equals(productName)) {
                 product.click();
                 return;
             }
         }
 
-        throw new RuntimeException("Product not found: " + productName);
+        throw new RuntimeException(
+                "Product not found: " + productName
+        );
     }
+
+
+    // Add backpack to cart
+    public void addBackpackToCart() {
+        driver.findElement(addBackpackButton).click();
+    }
+
+
+    // Remove backpack from cart
+    public void removeBackpackFromCart() {
+        driver.findElement(removeBackpackButton).click();
+    }
+
+
+    // Open shopping cart
+    public void openShoppingCart() {
+        driver.findElement(shoppingCart).click();
+    }
+
+
+    // Get shopping cart badge count
+    public String getCartBadgeCount() {
+        return driver.findElement(cartBadge).getText();
+    }
+
 }
