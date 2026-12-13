@@ -3,51 +3,40 @@ package org.example;
 
 import org.example.pages.LoginPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class InvalidLoginTest {
+public class InvalidLoginTest extends BaseTest {
 
     @Test
     public void verifyInvalidLogin() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Create LoginPage object
+        LoginPage loginPage = new LoginPage(driver);
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Enter invalid login details
+        loginPage.enterUsername("wrong_user");
+        loginPage.enterPassword("wrong_password");
+        loginPage.clickLoginButton();
 
-            // Create LoginPage object
-            LoginPage loginPage = new LoginPage(driver);
+        // Capture the error message
+        String errorMessage = driver.findElement(
+                By.cssSelector("[data-test='error']")
+        ).getText();
 
-            // Enter invalid credentials
-            loginPage.enterUsername("wrong_user");
-            loginPage.enterPassword("wrong_password");
-            loginPage.clickLoginButton();
+        System.out.println("Error message: " + errorMessage);
 
-            // Capture error message
-            String errorMessage = driver.findElement(
-                    By.cssSelector("[data-test='error']")
-            ).getText();
+        // Verify the error message
+        Assert.assertTrue(
+                errorMessage.contains(
+                        "Username and password do not match any user in this service"
+                ),
+                "Invalid login error message was not displayed!"
+        );
 
-            System.out.println("Error message: " + errorMessage);
-
-            // Verify error message
-            Assert.assertTrue(
-                    errorMessage.contains(
-                            "Username and password do not match"
-                    ),
-                    "Expected invalid login error was not displayed."
-            );
-
-            System.out.println("PASS: Invalid login error verified.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Invalid login error verified.");
     }
 }
