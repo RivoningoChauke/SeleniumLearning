@@ -2,45 +2,32 @@
 package org.example;
 
 import org.example.pages.LoginPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class LoginTest {
+public class LoginTest extends BaseTest {
 
     @Test
     public void verifySuccessfulLogin() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Create LoginPage object
+        LoginPage loginPage = new LoginPage(driver);
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Enter login details
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
 
-            // Create LoginPage object
-            LoginPage loginPage = new LoginPage(driver);
+        // Verify successful login
+        Assert.assertTrue(
+                driver.getCurrentUrl().contains("inventory.html"),
+                "Login was unsuccessful!"
+        );
 
-            // Perform login
-            loginPage.enterUsername("standard_user");
-            loginPage.enterPassword("secret_sauce");
-            loginPage.clickLoginButton();
-
-            // Verify successful login
-            String currentUrl = driver.getCurrentUrl();
-
-            Assert.assertTrue(
-                    currentUrl.contains("inventory.html"),
-                    "Login failed! Inventory page was not displayed."
-            );
-
-            System.out.println("PASS: Login successful.");
-            System.out.println("PASS: Inventory page displayed.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Login successful.");
+        System.out.println("PASS: Inventory page displayed.");
     }
 }
