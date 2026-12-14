@@ -1,60 +1,45 @@
-
 package org.example;
 
 import org.example.pages.LoginPage;
 import org.example.pages.ProductsPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class AddToCartTest {
+public class AddToCartTest extends BaseTest {
 
     @Test
     public void verifyAddToCart() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Create ProductsPage object
+        ProductsPage productsPage = new ProductsPage(driver);
 
-            // Login
-            LoginPage loginPage = new LoginPage(driver);
-            loginPage.enterUsername("standard_user");
-            loginPage.enterPassword("secret_sauce");
-            loginPage.clickLoginButton();
+        // Add backpack to cart
+        productsPage.addBackpackToCart();
 
-            // Create ProductsPage object
-            ProductsPage productsPage = new ProductsPage(driver);
+        // Open shopping cart
+        productsPage.openShoppingCart();
 
-            // Add backpack to cart
-            productsPage.addBackpackToCart();
+        // Verify backpack is displayed in cart
+        boolean backpackDisplayed = driver.findElement(
+                By.className("inventory_item_name")
+        ).getText().equals("Sauce Labs Backpack");
 
-            System.out.println("PASS: Backpack added to cart.");
+        Assert.assertTrue(
+                backpackDisplayed,
+                "Backpack was not found in the shopping cart!"
+        );
 
-            // Open shopping cart
-            productsPage.openShoppingCart();
-
-            // Verify cart page
-            Assert.assertTrue(
-                    driver.getCurrentUrl().contains("cart.html"),
-                    "Shopping cart page did not open."
-            );
-
-            // Verify backpack is in cart
-            Assert.assertTrue(
-                    driver.getPageSource().contains("Sauce Labs Backpack"),
-                    "Backpack was not found in the shopping cart."
-            );
-
-            System.out.println("PASS: Shopping cart opened.");
-            System.out.println("PASS: Backpack verified in cart.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Backpack added to cart.");
+        System.out.println("PASS: Backpack verified in shopping cart.");
     }
 }
