@@ -1,4 +1,3 @@
-
 package org.example;
 
 import org.example.pages.LoginPage;
@@ -16,7 +15,7 @@ public class LoginTest extends BaseTest {
         // Create LoginPage object
         LoginPage loginPage = new LoginPage(driver);
 
-        // Enter login details
+        // Enter login credentials
         loginPage.enterUsername("standard_user");
         loginPage.enterPassword("secret_sauce");
         loginPage.clickLoginButton();
