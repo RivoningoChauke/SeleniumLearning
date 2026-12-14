@@ -1,68 +1,60 @@
-
 package org.example;
 
 import org.example.pages.LoginPage;
 import org.example.pages.ProductsPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class EmptyCartTest {
+public class EmptyCartTest extends BaseTest {
 
     @Test
     public void verifyEmptyCart() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Create ProductsPage object
+        ProductsPage productsPage = new ProductsPage(driver);
 
-            // Login
-            LoginPage loginPage = new LoginPage(driver);
-            loginPage.enterUsername("standard_user");
-            loginPage.enterPassword("secret_sauce");
-            loginPage.clickLoginButton();
+        // Add backpack to cart
+        productsPage.addBackpackToCart();
 
-            // Create ProductsPage object
-            ProductsPage productsPage = new ProductsPage(driver);
+        // Open shopping cart
+        productsPage.openShoppingCart();
 
-            // Add backpack to cart
-            productsPage.addBackpackToCart();
+        // Remove backpack from cart
+        driver.findElement(
+                By.id("remove-sauce-labs-backpack")
+        ).click();
 
-            // Open shopping cart
-            productsPage.openShoppingCart();
+        // Verify cart is empty
+        boolean productDisplayed = !driver.findElements(
+                By.className("cart_item")
+        ).isEmpty();
 
-            // Remove backpack
-            driver.findElement(
-                    By.id("remove-sauce-labs-backpack")
-            ).click();
+        Assert.assertFalse(
+                productDisplayed,
+                "Shopping cart should be empty!"
+        );
 
-            // Verify cart is empty
-            Assert.assertTrue(
-                    driver.findElements(
-                            By.className("cart_item")
-                    ).isEmpty(),
-                    "Shopping cart should be empty."
-            );
+        // Verify cart badge is gone
+        boolean badgeDisplayed = !driver.findElements(
+                By.className("shopping_cart_badge")
+        ).isEmpty();
 
-            // Verify cart badge is no longer displayed
-            Assert.assertTrue(
-                    driver.findElements(
-                            By.className("shopping_cart_badge")
-                    ).isEmpty(),
-                    "Cart badge should not be displayed."
-            );
+        Assert.assertFalse(
+                badgeDisplayed,
+                "Cart badge should not be displayed!"
+        );
 
-            System.out.println("PASS: Shopping cart is empty.");
-            System.out.println("PASS: Cart badge is no longer displayed.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Shopping cart is empty.");
+        System.out.println("PASS: Cart badge is no longer displayed.");
     }
 }
