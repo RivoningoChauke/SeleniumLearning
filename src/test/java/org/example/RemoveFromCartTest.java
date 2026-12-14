@@ -1,64 +1,55 @@
-
 package org.example;
 
 import org.example.pages.LoginPage;
 import org.example.pages.ProductsPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class RemoveFromCartTest {
+public class RemoveFromCartTest extends BaseTest {
 
     @Test
     public void verifyRemoveFromCart() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Create ProductsPage object
+        ProductsPage productsPage = new ProductsPage(driver);
 
-            // Login
-            LoginPage loginPage = new LoginPage(driver);
-            loginPage.enterUsername("standard_user");
-            loginPage.enterPassword("secret_sauce");
-            loginPage.clickLoginButton();
+        // Add backpack to cart
+        productsPage.addBackpackToCart();
 
-            // Create ProductsPage object
-            ProductsPage productsPage = new ProductsPage(driver);
+        // Verify cart badge
+        String cartCount = driver.findElement(
+                By.className("shopping_cart_badge")
+        ).getText();
 
-            // Add backpack to cart
-            productsPage.addBackpackToCart();
+        Assert.assertEquals(cartCount, "1");
 
-            // Open shopping cart
-            productsPage.openShoppingCart();
+        System.out.println("PASS: Backpack added to cart.");
 
-            // Verify backpack is in cart
-            Assert.assertTrue(
-                    driver.getPageSource().contains("Sauce Labs Backpack"),
-                    "Backpack was not added to cart."
-            );
+        // Remove backpack
+        driver.findElement(
+                By.id("remove-sauce-labs-backpack")
+        ).click();
 
-            System.out.println("PASS: Backpack added to cart.");
+        // Verify cart badge is no longer displayed
+        boolean badgeDisplayed = !driver.findElements(
+                By.className("shopping_cart_badge")
+        ).isEmpty();
 
-            // Remove backpack
-            driver.findElement(
-                    org.openqa.selenium.By.id("remove-sauce-labs-backpack")
-            ).click();
+        Assert.assertFalse(
+                badgeDisplayed,
+                "Cart badge should disappear after removing the product."
+        );
 
-            // Verify backpack is removed
-            Assert.assertFalse(
-                    driver.getPageSource().contains("Sauce Labs Backpack"),
-                    "Backpack was not removed from cart."
-            );
-
-            System.out.println("PASS: Backpack removed successfully.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Backpack removed from cart.");
     }
 }
