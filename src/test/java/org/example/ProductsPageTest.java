@@ -3,51 +3,40 @@ package org.example;
 
 import org.example.pages.LoginPage;
 import org.example.pages.ProductsPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class ProductsPageTest {
+public class ProductsPageTest extends BaseTest {
 
     @Test
     public void verifyProductsPage() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Create ProductsPage object
+        ProductsPage productsPage = new ProductsPage(driver);
 
-            // Login
-            LoginPage loginPage = new LoginPage(driver);
-            loginPage.enterUsername("standard_user");
-            loginPage.enterPassword("secret_sauce");
-            loginPage.clickLoginButton();
+        // Verify products page title
+        String title = productsPage.getProductsTitle();
 
-            // Create ProductsPage object
-            ProductsPage productsPage = new ProductsPage(driver);
+        System.out.println("Page title: " + title);
 
-            // Verify products page title
-            String title = productsPage.getProductsTitle();
+        Assert.assertEquals(title, "Products");
 
-            System.out.println("Page title: " + title);
+        // Verify number of products
+        int productCount = productsPage.getProductCount();
 
-            Assert.assertEquals(title, "Products");
+        System.out.println("Products displayed: " + productCount);
 
-            // Verify number of products
-            int productCount = productsPage.getProductCount();
+        Assert.assertEquals(productCount, 6);
 
-            System.out.println("Products displayed: " + productCount);
-
-            Assert.assertEquals(productCount, 6);
-
-            System.out.println("PASS: Products page verified.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Products page verified.");
     }
 }
