@@ -1,0 +1,21 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="SauceDemo Regression Suite">
+
+    <test name="Login and Shopping Cart Tests">
+
+        <classes>
+            <class name="org.example.LoginTest"/>
+            <class name="org.example.InvalidLoginTest"/>
+            <class name="org.example.LogoutTest"/>
+            <class name="org.example.ProductsPageTest"/>
+            <class name="org.example.ProductSelectionTest"/>
+            <class name="org.example.AddToCartTest"/>
+            <class name="org.example.RemoveFromCartTest"/>
+            <class name="org.example.CartBadgeTest"/>
+            <class name="org.example.EmptyCartTest"/>
+        </classes>
+
+    </test>
+
+</suite>
