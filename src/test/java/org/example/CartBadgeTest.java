@@ -1,51 +1,43 @@
-
 package org.example;
 
 import org.example.pages.LoginPage;
 import org.example.pages.ProductsPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class CartBadgeTest {
+public class CartBadgeTest extends BaseTest {
 
     @Test
     public void verifyCartBadgeCount() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Create ProductsPage object
+        ProductsPage productsPage = new ProductsPage(driver);
 
-            // Login
-            LoginPage loginPage = new LoginPage(driver);
-            loginPage.enterUsername("standard_user");
-            loginPage.enterPassword("secret_sauce");
-            loginPage.clickLoginButton();
+        // Add backpack to cart
+        productsPage.addBackpackToCart();
 
-            // Create ProductsPage object
-            ProductsPage productsPage = new ProductsPage(driver);
+        // Get cart badge count
+        String cartCount = driver.findElement(
+                By.className("shopping_cart_badge")
+        ).getText();
 
-            // Add backpack to cart
-            productsPage.addBackpackToCart();
+        // Verify cart badge count
+        Assert.assertEquals(
+                cartCount,
+                "1",
+                "Cart badge count should be 1."
+        );
 
-            // Get cart badge count
-            String badgeCount = productsPage.getCartBadgeCount();
-
-            System.out.println("Cart badge count: " + badgeCount);
-
-            // Verify badge count
-            Assert.assertEquals(badgeCount, "1",
-                    "Cart badge count is incorrect!");
-
-            System.out.println("PASS: Cart badge displays 1.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Cart badge displays 1.");
     }
 }
