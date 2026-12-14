@@ -1,60 +1,50 @@
-
 package org.example;
 
 import org.example.pages.LoginPage;
 import org.example.pages.ProductsPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class ProductSelectionTest {
+public class ProductSelectionTest extends BaseTest {
 
     @Test
     public void verifyProductSelection() {
 
-        WebDriver driver = new ChromeDriver();
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
 
-        try {
-            driver.manage().window().maximize();
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
 
-            // Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        // Create ProductsPage object
+        ProductsPage productsPage = new ProductsPage(driver);
 
-            // Login
-            LoginPage loginPage = new LoginPage(driver);
-            loginPage.enterUsername("standard_user");
-            loginPage.enterPassword("secret_sauce");
-            loginPage.clickLoginButton();
+        // Verify backpack is displayed
+        boolean productExists =
+                productsPage.isProductDisplayed("Sauce Labs Backpack");
 
-            // Create ProductsPage object
-            ProductsPage productsPage = new ProductsPage(driver);
+        Assert.assertTrue(
+                productExists,
+                "Sauce Labs Backpack was not found."
+        );
 
-            // Verify backpack is displayed
-            boolean productExists =
-                    productsPage.isProductDisplayed("Sauce Labs Backpack");
+        System.out.println("PASS: Backpack is displayed.");
 
-            Assert.assertTrue(
-                    productExists,
-                    "Sauce Labs Backpack was not found."
-            );
+        // Select backpack
+        productsPage.selectProduct("Sauce Labs Backpack");
 
-            System.out.println("PASS: Backpack is displayed.");
+        // Verify product details page
+        String currentUrl = driver.getCurrentUrl();
 
-            // Select backpack
-            productsPage.selectProduct("Sauce Labs Backpack");
+        Assert.assertTrue(
+                currentUrl.contains("inventory-item"),
+                "Product details page did not open."
+        );
 
-            // Verify product details page
-            Assert.assertTrue(
-                    driver.getCurrentUrl().contains("inventory-item.html"),
-                    "Product details page was not opened."
-            );
-
-            System.out.println("PASS: Backpack selected successfully.");
-            System.out.println("PASS: Product details page opened.");
-
-        } finally {
-            driver.quit();
-        }
+        System.out.println("PASS: Product details page opened.");
     }
 }
