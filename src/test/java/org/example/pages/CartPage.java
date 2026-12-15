@@ -4,12 +4,16 @@ package org.example.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 public class CartPage {
 
     private WebDriver driver;
+    private WebDriverWait wait;
 
     // Shopping cart locators
     private final By cartItems =
@@ -24,6 +28,9 @@ public class CartPage {
     // Constructor
     public CartPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(
+                driver, Duration.ofSeconds(10)
+        );
     }
 
     // Get products displayed in cart
@@ -35,7 +42,6 @@ public class CartPage {
     public boolean isProductDisplayed(String productName) {
 
         for (WebElement item : getCartItems()) {
-
             if (item.getText().equals(productName)) {
                 return true;
             }
@@ -46,11 +52,15 @@ public class CartPage {
 
     // Click checkout
     public void clickCheckout() {
-        driver.findElement(checkoutButton).click();
+        wait.until(
+                ExpectedConditions.elementToBeClickable(checkoutButton)
+        ).click();
     }
 
     // Continue shopping
     public void continueShopping() {
-        driver.findElement(continueShoppingButton).click();
+        wait.until(
+                ExpectedConditions.elementToBeClickable(continueShoppingButton)
+        ).click();
     }
 }
