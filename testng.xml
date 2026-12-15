@@ -1,19 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="SauceDemo Regression Suite">
+<suite name="SauceDemo Regression Suite" verbose="1">
 
     <test name="Login and Shopping Cart Tests">
 
         <classes>
+
+            <!-- Login tests -->
             <class name="org.example.LoginTest"/>
             <class name="org.example.InvalidLoginTest"/>
             <class name="org.example.LogoutTest"/>
+
+            <!-- Products tests -->
             <class name="org.example.ProductsPageTest"/>
             <class name="org.example.ProductSelectionTest"/>
+
+            <!-- Shopping cart tests -->
             <class name="org.example.AddToCartTest"/>
             <class name="org.example.RemoveFromCartTest"/>
             <class name="org.example.CartBadgeTest"/>
             <class name="org.example.EmptyCartTest"/>
+
+            <!-- Checkout tests -->
+            <class name="org.example.CheckoutInformationTest"/>
+            <class name="org.example.CheckoutOverviewTest"/>
+            <class name="org.example.CompletePurchaseTest"/>
+
         </classes>
 
     </test>
