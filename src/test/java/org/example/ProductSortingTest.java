@@ -8,65 +8,112 @@ import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ProductSortingTest extends BaseTest {
 
     @Test
-    public void verifyProductsSortedAlphabetically() {
+    public void verifyProductsSortedAtoZ() throws InterruptedException {
 
         // Open SauceDemo
         driver.get("https://www.saucedemo.com/");
-        pause();
+        Thread.sleep(2000);
 
         // Login
         LoginPage loginPage = new LoginPage(driver);
         loginPage.enterUsername("standard_user");
         loginPage.enterPassword("secret_sauce");
         loginPage.clickLoginButton();
-        pause();
+        Thread.sleep(2000);
 
-        // Select alphabetical sorting (A to Z)
+        // Select A to Z sorting
         Select sortDropdown = new Select(
                 driver.findElement(By.className("product_sort_container"))
         );
 
         sortDropdown.selectByValue("az");
-        pause();
+        Thread.sleep(2000);
 
-        // Get displayed product names
-        List<WebElement> products = driver.findElements(
+        // Get product names
+        List<WebElement> productElements = driver.findElements(
                 By.className("inventory_item_name")
         );
 
-        String firstProduct = products.get(0).getText();
-        String lastProduct = products.get(products.size() - 1).getText();
+        List<String> actualNames = new ArrayList<>();
 
-        // Verify alphabetical order
-        Assert.assertEquals(
-                firstProduct,
-                "Sauce Labs Backpack",
-                "First product is incorrect."
-        );
+        for (WebElement product : productElements) {
+            actualNames.add(product.getText());
+        }
 
+        // Create expected sorted list
+        List<String> expectedNames = new ArrayList<>(actualNames);
+        Collections.sort(expectedNames);
+
+        // Verify sorting
         Assert.assertEquals(
-                lastProduct,
-                "Test.allTheThings() T-Shirt (Red)",
-                "Last product is incorrect."
+                actualNames,
+                expectedNames,
+                "Products are not sorted alphabetically!"
         );
 
         System.out.println("PASS: Products sorted from A to Z.");
-        System.out.println("First product: " + firstProduct);
-        System.out.println("Last product: " + lastProduct);
+        System.out.println("First product: " + actualNames.get(0));
+        System.out.println("Last product: " +
+                actualNames.get(actualNames.size() - 1));
     }
 
-    // Two-second pause
-    private void pause() {
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new RuntimeException(e);
+    @Test
+    public void verifyProductsSortedByPriceLowToHigh()
+            throws InterruptedException {
+
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
+        Thread.sleep(2000);
+
+        // Select price low to high
+        Select sortDropdown = new Select(
+                driver.findElement(By.className("product_sort_container"))
+        );
+
+        sortDropdown.selectByValue("lohi");
+        Thread.sleep(2000);
+
+        // Get displayed product prices
+        List<WebElement> priceElements = driver.findElements(
+                By.className("inventory_item_price")
+        );
+
+        List<Double> actualPrices = new ArrayList<>();
+
+        for (WebElement price : priceElements) {
+            actualPrices.add(
+                    Double.parseDouble(price.getText().replace("$", ""))
+            );
         }
+
+        // Create expected sorted list
+        List<Double> expectedPrices = new ArrayList<>(actualPrices);
+        Collections.sort(expectedPrices);
+
+        // Verify sorting
+        Assert.assertEquals(
+                actualPrices,
+                expectedPrices,
+                "Products are not sorted from lowest to highest price!"
+        );
+
+        System.out.println("PASS: Products sorted by price (low to high).");
+        System.out.println("Lowest price: $" + actualPrices.get(0));
+        System.out.println("Highest price: $" +
+                actualPrices.get(actualPrices.size() - 1));
     }
 }
