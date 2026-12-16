@@ -116,4 +116,53 @@ public class ProductSortingTest extends BaseTest {
         System.out.println("Highest price: $" +
                 actualPrices.get(actualPrices.size() - 1));
     }
+    @Test
+    public void verifyProductsSortedZtoA() throws InterruptedException {
+
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
+        Thread.sleep(2000);
+
+        // Select Z to A sorting
+        Select sortDropdown = new Select(
+                driver.findElement(By.className("product_sort_container"))
+        );
+
+        sortDropdown.selectByValue("za");
+        Thread.sleep(2000);
+
+        // Get product names
+        List<WebElement> productElements = driver.findElements(
+                By.className("inventory_item_name")
+        );
+
+        List<String> actualNames = new ArrayList<>();
+
+        for (WebElement product : productElements) {
+            actualNames.add(product.getText());
+        }
+
+        // Create expected reverse alphabetical order
+        List<String> expectedNames = new ArrayList<>(actualNames);
+        expectedNames.sort(Collections.reverseOrder());
+
+        // Verify sorting
+        Assert.assertEquals(
+                actualNames,
+                expectedNames,
+                "Products are not sorted from Z to A!"
+        );
+
+        System.out.println("PASS: Products sorted from Z to A.");
+        System.out.println("First product: " + actualNames.get(0));
+        System.out.println("Last product: " +
+                actualNames.get(actualNames.size() - 1));
+    }
 }
