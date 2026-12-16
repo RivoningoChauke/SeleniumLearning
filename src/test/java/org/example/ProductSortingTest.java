@@ -165,4 +165,56 @@ public class ProductSortingTest extends BaseTest {
         System.out.println("Last product: " +
                 actualNames.get(actualNames.size() - 1));
     }
+    @Test
+    public void verifyProductsSortedByPriceHighToLow()
+            throws InterruptedException {
+
+        // Open SauceDemo
+        driver.get("https://www.saucedemo.com/");
+        Thread.sleep(2000);
+
+        // Login
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
+        Thread.sleep(2000);
+
+        // Select price high to low
+        Select sortDropdown = new Select(
+                driver.findElement(By.className("product_sort_container"))
+        );
+
+        sortDropdown.selectByValue("hilo");
+        Thread.sleep(2000);
+
+        // Get product prices
+        List<WebElement> priceElements = driver.findElements(
+                By.className("inventory_item_price")
+        );
+
+        List<Double> actualPrices = new ArrayList<>();
+
+        for (WebElement price : priceElements) {
+            actualPrices.add(
+                    Double.parseDouble(price.getText().replace("$", ""))
+            );
+        }
+
+        // Create expected descending order
+        List<Double> expectedPrices = new ArrayList<>(actualPrices);
+        expectedPrices.sort(Collections.reverseOrder());
+
+        // Verify sorting
+        Assert.assertEquals(
+                actualPrices,
+                expectedPrices,
+                "Products are not sorted from highest to lowest price!"
+        );
+
+        System.out.println("PASS: Products sorted by price (high to low).");
+        System.out.println("Highest price: $" + actualPrices.get(0));
+        System.out.println("Lowest price: $" +
+                actualPrices.get(actualPrices.size() - 1));
+    }
 }
