@@ -26,6 +26,10 @@
             <class name="org.example.CheckoutInformationTest"/>
             <class name="org.example.CheckoutOverviewTest"/>
             <class name="org.example.CompletePurchaseTest"/>
+            <class name="org.example.CheckoutFirstNameValidationTest"/>
+            <class name="org.example.CheckoutLastNameValidationTest"/>
+            <class name="org.example.CheckoutPostalCodeValidationTest"/>
+            <class name="org.example.CheckoutCancellationTest"/>
 
         </classes>
 
